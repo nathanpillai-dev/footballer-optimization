@@ -154,6 +154,7 @@ const DIET_SHARED = {
       when: "Day before a match",
       ideas: {
         everything: "Pasta, rice or potatoes with a protein such as chicken, eggs, fish or lentils, plus vegetables.",
+        "no-fish": "Pasta, rice or potatoes with a protein such as chicken, eggs, lentils or paneer, plus vegetables.",
         eggs: "Pasta, rice or potatoes with a protein such as eggs, dal, paneer or curd, plus vegetables.",
         vegetarian: "Pasta, rice or potatoes with a protein such as dal, paneer, chickpeas, rajma or curd, plus vegetables."
       }
@@ -162,6 +163,7 @@ const DIET_SHARED = {
       when: "At least 3 hours before kick-off",
       ideas: {
         everything: "A balanced meal, such as rice with chicken and vegetables, or a sandwich with fruit. Keep it low in grease.",
+        "no-fish": "A balanced meal, such as rice with chicken and vegetables, or a sandwich with eggs and fruit. Keep it low in grease.",
         eggs: "A balanced meal, such as rice with dal and vegetables, or an egg sandwich with fruit. Keep it low in grease.",
         vegetarian: "A balanced meal, such as rice with dal and vegetables, or a paneer sandwich with fruit. Keep it low in grease."
       }
@@ -174,6 +176,7 @@ const DIET_SHARED = {
       when: "Within an hour after training or a match",
       ideas: {
         everything: "Protein and carbohydrate, such as milk and a banana, eggs on toast, or rice with dal or chicken.",
+        "no-fish": "Protein and carbohydrate, such as milk and a banana, eggs on toast, or rice with dal or chicken.",
         eggs: "Protein and carbohydrate, such as milk and a banana, eggs on toast, or rice with dal.",
         vegetarian: "Protein and carbohydrate, such as milk and a banana, curd with fruit, a paneer wrap, or rice with dal."
       }
@@ -189,6 +192,7 @@ const DIET_SHARED = {
   ],
   foodTips: {
     everything: [],
+    "no-fish": [],
     eggs: [
       "Combine foods like rice with dal, or roti with curd, and spread your protein across the day instead of eating it all in one or two meals.",
       "Vegetarian players should speak to a sports dietitian to make sure all their nutritional needs are met."
@@ -199,6 +203,18 @@ const DIET_SHARED = {
     ]
   },
   source: "Sports Dietitians Australia, Fuelling Active Kids: Junior Soccer Player, a guide for parents, coaches and team managers."
+};
+
+/* ---------- 5a. NUTRITION SETTINGS ---------- */
+// from nutrition expert, to be verified against Dietary Reference Intakes
+// VERIFY: the protein share (25%) gives about 4 g per kg for a 55 kg player,
+// which is well above the 1.4 to 1.7 g per kg in our sports nutrition source.
+const NUTRITION = {
+  carbPct: [45, 65],
+  proteinPct: 25,
+  fatPct: [10, 30],   // 100 minus carbohydrate and protein
+  note: "This is a rough estimate of what a growing player needs for training and growth. It is not a weight-loss target. Do not cut food to lose weight.",
+  source: "Institute of Medicine (2005), Dietary Reference Intakes for Energy, Carbohydrate, Fat, Protein. Equations as given by our nutrition expert."
 };
 
 /* ---------- 5b. BMI NOTES (shown at the top of the Diet tab) ---------- */

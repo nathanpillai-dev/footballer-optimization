@@ -302,10 +302,42 @@ function buildHydration(position, weightKg, climate) {
 }
 
 /* ---------- 8. BUILD THE DIET ADVICE ---------- */
-// Shared meals for everyone, with food ideas that match what the player eats,
-// a focus line for the position, and a note based on BMI (null when normal).
+// Energy need uses the nutrition expert's equations, as written.
+// Returns null if gender, age, weight or height is missing.
+// VERIFY: the girls' equation ends in +25 here, as given. The published
+// equation uses +20 for girls. Check before presenting.
+function getEnergyNeed(gender, age, weightKg, heightCm) {
+  const a = Number(age);
+  const w = Number(weightKg);
+  const h = Number(heightCm) / 100;
+  if (!(a > 0) || !(w > 0) || !(h > 0)) return null;
+
+  let kcal;
+  if (gender === "male") {
+    kcal = 88.5 - 61.9 * a + 1.42 * (26.7 * w + 903 * h) + 25;
+  } else if (gender === "female") {
+    kcal = 135.3 - 30.8 * a + 1.42 * (10 * w + 934 * h) + 25;
+  } else {
+    return null;
+  }
+  return Math.round(kcal / 10) * 10;
+}
+
+// Turns energy into daily grams, using the shares in NUTRITION.
+function buildMacros(kcal) {
+  const grams = function (pct, kcalPerGram) {
+    return Math.round(kcal * pct / 100 / kcalPerGram);
+  };
+  return {
+    carbs: { min: grams(NUTRITION.carbPct[0], 4), max: grams(NUTRITION.carbPct[1], 4), pct: NUTRITION.carbPct },
+    protein: { grams: grams(NUTRITION.proteinPct, 4), pct: NUTRITION.proteinPct },
+    fat: { min: grams(NUTRITION.fatPct[0], 9), max: grams(NUTRITION.fatPct[1], 9), pct: NUTRITION.fatPct }
+  };
+}
+
+// Builds the diet advice for one player.
 // Returns null if the position or food type is not valid.
-function buildDiet(position, weightKg, heightCm, food) {
+function buildDiet(position, weightKg, heightCm, food, gender, age) {
   if (!has(POSITION_DATA, position)) return null;
   const pos = POSITION_DATA[position];
 
@@ -314,6 +346,14 @@ function buildDiet(position, weightKg, heightCm, food) {
 
   const band = getBmiBand(weightKg, heightCm);
   const bmiNote = (band && BMI_NOTES[band]) ? BMI_NOTES[band] : null;
+
+  const kcal = getEnergyNeed(gender, age, weightKg, heightCm);
+  const energy = kcal === null ? null : {
+    kcal: kcal,
+    macros: buildMacros(kcal),
+    note: NUTRITION.note,
+    source: NUTRITION.source
+  };
 
   const meals = DIET_SHARED.meals.map(function (meal) {
     return {
@@ -324,13 +364,13 @@ function buildDiet(position, weightKg, heightCm, food) {
 
   return {
     focus: pos.dietFocus,
+    energy: energy,
     bmiNote: bmiNote,
     meals: meals,
     tips: DIET_SHARED.tips.concat(DIET_SHARED.foodTips[foodKey]),
     source: DIET_SHARED.source
   };
 }
-
 /* ---------- 9. BUILD THE INJURY PREVENTION ADVICE ---------- */
 // Shared warm-up and habits for everyone, plus the injury risks for the position.
 // Returns null if the position is not valid.

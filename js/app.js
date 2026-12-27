@@ -39,17 +39,22 @@ const dietPanel = byId("tab-diet");
 const hydrationPanel = byId("tab-hydration");
 const injuryPanel = byId("tab-injury");
 
-// Settings kept on this device (includes weight and height, never shared)
+// Settings kept on this device (includes weight, height and gender, never shared)
 const STORAGE_KEY = "footballer-optimization-state";
 
-// The only values that go into a shareable link. No weight, no height, no test results.
+// The only values that go into a shareable link. No weight, height, gender or test results.
 const LINK_KEYS = ["age", "days", "position", "climate", "food", "level"];
-const FORM_KEYS = ["age", "weight", "height", "days", "position", "climate", "food"];
+const FORM_KEYS = ["gender", "age", "weight", "height", "days", "position", "climate", "food"];
 
 const CLIMATE_ORDER = ["cool", "warm", "hot"];
 const CLIMATE_LABELS = { cool: "Cool", warm: "Warm", hot: "Hot and humid" };
-const FOOD_ORDER = ["everything", "eggs", "vegetarian"];
-const FOOD_LABELS = { everything: "Meat, fish and eggs", eggs: "Vegetarian with eggs", vegetarian: "Vegetarian" };
+const FOOD_ORDER = ["everything", "no-fish", "eggs", "vegetarian"];
+const FOOD_LABELS = {
+  everything: "Meat, fish and eggs",
+  "no-fish": "Meat and eggs, no fish",
+  eggs: "Vegetarian with eggs",
+  vegetarian: "Vegetarian"
+};
 
 let currentPlan = null;
 let currentState = null;
@@ -194,7 +199,27 @@ function showWeek(weekIndex) {
 function renderDiet(diet) {
   dietPanel.textContent = "";
 
-  dietPanel.appendChild(el("p", "lead", diet.focus));
+  dietPanel.appendChild(el("p", "lead", "Based on your details, this is your estimated calorie intake."));
+
+  if (diet.energy) {
+    const e = diet.energy;
+    dietPanel.appendChild(el("p", "big-amount", "About " + e.kcal + " kcal a day"));
+
+
+    const macroList = el("ul", "plain-list");
+    macroList.appendChild(el("li", null,
+      "Carbohydrate: " + e.macros.carbs.min + " to " + e.macros.carbs.max + " g a day (" +
+      e.macros.carbs.pct[0] + " to " + e.macros.carbs.pct[1] + "% of energy)"));
+    macroList.appendChild(el("li", null,
+      "Protein: about " + e.macros.protein.grams + " g a day (" + e.macros.protein.pct + "% of energy)"));
+    macroList.appendChild(el("li", null,
+      "Fat: " + e.macros.fat.min + " to " + e.macros.fat.max + " g a day (" +
+      e.macros.fat.pct[0] + " to " + e.macros.fat.pct[1] + "% of energy)"));
+    dietPanel.appendChild(macroList);
+
+    dietPanel.appendChild(el("p", "day-sets", e.note));
+    dietPanel.appendChild(el("p", "source-line", "Energy estimate: " + e.source));
+  }
 
   if (diet.bmiNote) {
     dietPanel.appendChild(el("p", "day-sets", diet.bmiNote));
@@ -340,7 +365,10 @@ function updateContextBar(state, plan) {
 // Rebuilds the parts that depend on climate or food, without a new fitness check
 function refreshAfterChange() {
   const hydration = buildHydration(currentState.position, currentState.weight, currentState.climate);
-  const diet = buildDiet(currentState.position, currentState.weight, currentState.height, currentState.food);
+  const diet = buildDiet(
+    currentState.position, currentState.weight, currentState.height,
+    currentState.food, currentState.gender, currentState.age
+  );
   if (hydration) renderHydration(hydration);
   if (diet) renderDiet(diet);
   updateContextBar(currentState, currentPlan);
@@ -391,7 +419,10 @@ function showResults(state) {
   state.food = state.food || "everything";
 
   const plan = buildWeeklyPlan(state.position, state.days, state.age, state.level);
-  const diet = buildDiet(state.position, state.weight, state.height, state.food);
+  const diet = buildDiet(
+    state.position, state.weight, state.height,
+    state.food, state.gender, state.age
+  );
   const hydration = buildHydration(state.position, state.weight, state.climate);
   const injury = buildInjury(state.position);
 
@@ -420,7 +451,7 @@ function showResults(state) {
 }
 
 /* ---------- SHARING AND PRINTING ---------- */
-// Only the plan name and the link go out. No weight, height or test results.
+// Only the plan name and the link go out. No weight, height, gender or test results.
 function setShareData(state, plan) {
   const url = baseLink() + "?" + buildLinkParams(state);
   const text = "My free " + plan.levelLabel.toLowerCase() + " training plan for " +
@@ -452,7 +483,7 @@ copyBtn.addEventListener("click", function () {
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(currentShare.url).then(function () {
-      shareStatus.textContent = "Link copied. It shows your position and settings, but not your weight or height.";
+      shareStatus.textContent = "Link copied. It shows your position and settings, but not your weight, height or gender.";
     }).catch(function () {
       shareStatus.textContent = "Could not copy automatically. Copy the address from the address bar.";
     });
@@ -504,6 +535,20 @@ editBtn.addEventListener("click", function () {
   showScreen("form");
 });
 
+/* ---------- STEP 1: YOUR DETAILS ---------- */
+// The browser checks the required fields first. If they pass, go to the fitness check.
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  formError.textContent = "";
+
+  const saved = loadSaved() || {};
+  currentState = Object.assign({}, saved, readFormValues());
+  saveState(currentState);
+
+  showScreen("test");
+  byId("mile").focus();
+});
+
 /* ---------- MILE TIME: TWO BOXES INTO ONE VALUE ---------- */
 const mileMin = byId("mile-min");
 const mileSec = byId("mile-sec");
@@ -533,20 +578,6 @@ function updateMile() {
 mileMin.addEventListener("input", updateMile);
 mileSec.addEventListener("input", updateMile);
 
-/* ---------- STEP 1: YOUR DETAILS ---------- */
-// The browser checks the required fields first. If they pass, go to the fitness check.
-form.addEventListener("submit", function (event) {
-  event.preventDefault();
-  formError.textContent = "";
-
-  const saved = loadSaved() || {};
-  currentState = Object.assign({}, saved, readFormValues());
-  saveState(currentState);
-
-  showScreen("test");
-  mileMin.focus();
-});
-
 /* ---------- STEP 2: FITNESS CHECK, THEN THE PLAN ---------- */
 testForm.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -554,8 +585,8 @@ testForm.addEventListener("submit", function (event) {
 
   const state = Object.assign({}, loadSaved() || {}, readFormValues());
 
-  if (!state.weight || !state.height) {
-    testError.textContent = "Please go back and enter your weight and height first.";
+  if (!state.weight || !state.height || !state.gender) {
+    testError.textContent = "Please go back and enter your gender, weight and height first.";
     return;
   }
 
@@ -581,7 +612,7 @@ testForm.addEventListener("submit", function (event) {
 
 /* ---------- ON LOAD: RESTORE SAVED AND SHARED SETTINGS ---------- */
 // Settings on this device fill the whole form. A shared link fills in
-// the settings it carries; the weight and height must be entered again.
+// the settings it carries; the gender, weight and height must be entered again.
 function restoreOnLoad() {
   const saved = loadSaved();
   const fromLink = readLinkValues();
@@ -595,7 +626,7 @@ function restoreOnLoad() {
   }
 
   if (hasLink && (!saved || !saved.weight)) {
-    linkNote.textContent = "Settings from a shared link are filled in. Enter your weight and height to continue.";
+    linkNote.textContent = "Settings from a shared link are filled in. Enter your gender, weight and height to continue.";
   }
 }
 

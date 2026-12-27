@@ -109,9 +109,17 @@
 
       <form id="player-form">
 
-        <fieldset class="group">
+                <fieldset class="group">
           <legend>About you</legend>
-          <div class="grid-3">
+          <div class="grid-4">
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required>
+                <option value="">Select</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
             <div class="field">
               <label for="age">Age</label>
               <input type="number" id="age" name="age" min="12" max="20" required>
@@ -175,6 +183,7 @@
               <select id="food" name="food">
                 <option value="everything" selected>I eat meat, fish and eggs</option>
                 <option value="eggs">Vegetarian, but I eat eggs</option>
+                <option value="no-fish">I eat meat and eggs, but no fish</option>
                 <option value="vegetarian">Vegetarian (no eggs)</option>
               </select>
             </div>
