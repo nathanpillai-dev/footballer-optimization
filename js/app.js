@@ -3,7 +3,9 @@
    Connects the page to the engine: reads the forms,
    shows the results, saves the player's settings on
    their device, builds a shareable link (without weight
-   or height), and handles sharing, copying and printing.
+   or height), handles sharing, copying and printing,
+   and counts up the key numbers on the welcome, diet
+   and hydration screens.
    ===================================================== */
 
 function byId(id) {
@@ -60,6 +62,9 @@ let currentPlan = null;
 let currentState = null;
 let currentShare = null;
 
+// Numbers waiting to count up, keyed by tab name. Each one counts up when its tab is opened.
+const pendingCounts = { diet: null, hydration: null };
+
 /* ---------- HELPERS ---------- */
 // Creates an element with optional class and text.
 // Uses textContent (not innerHTML), which is safer.
@@ -102,6 +107,42 @@ function scrollToSummary() {
   summaryBox.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+// Counts a number up from 0 to its target.
+// duration: time in ms. linear: even steps, otherwise it slows near the end.
+// People who prefer less motion see the final number straight away.
+function countUp(node, target, duration = 1800, linear = false) {
+  const prefersLessMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (prefersLessMotion || !window.requestAnimationFrame) {
+    node.textContent = String(target);
+    return;
+  }
+
+  const startTime = performance.now();
+  node.textContent = "0";
+
+  function frame(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const shaped = linear ? progress : 1 - Math.pow(1 - progress, 3);
+    node.textContent = String(Math.round(target * shaped));
+    if (progress < 1) {
+      requestAnimationFrame(frame);
+    }
+  }
+
+  requestAnimationFrame(frame);
+}
+
+// Counts up now if the tab is already open. Otherwise waits until the tab is opened.
+function countUpWhenVisible(tabName, node, target, panel) {
+  if (!panel.classList.contains("hidden")) {
+    countUp(node, target);
+  } else {
+    pendingCounts[tabName] = { node: node, target: target };
+  }
+}
+
 /* ---------- SCREENS AND TABS ---------- */
 // Shows one main screen. Pass "none" to hide them all (used when Learn opens).
 function showScreen(name) {
@@ -123,6 +164,12 @@ function showTab(name) {
     const isMatch = panel.id === "tab-" + name;
     panel.classList.toggle("hidden", !isMatch);
   });
+
+  // A number waiting for this tab counts up the first time the tab is opened
+  if (pendingCounts[name]) {
+    countUp(pendingCounts[name].node, pendingCounts[name].target);
+    pendingCounts[name] = null;
+  }
 
   scrollToSummary();
 }
@@ -206,12 +253,22 @@ function showWeek(weekIndex) {
 /* ---------- RENDER: DIET TAB ---------- */
 function renderDiet(diet) {
   dietPanel.textContent = "";
+  pendingCounts.diet = null;
 
   dietPanel.appendChild(el("p", "lead", "Based on your details, this is your estimated calorie intake."));
 
   if (diet.energy) {
     const e = diet.energy;
-    dietPanel.appendChild(el("p", "big-amount", "About " + e.kcal + " kcal a day"));
+
+    // The number sits in its own span so it can count up
+    const amount = el("p", "big-amount");
+    amount.appendChild(document.createTextNode("About "));
+    const kcalNode = el("span", null, String(e.kcal));
+    amount.appendChild(kcalNode);
+    amount.appendChild(document.createTextNode(" kcal a day"));
+    dietPanel.appendChild(amount);
+
+    countUpWhenVisible("diet", kcalNode, Number(e.kcal), dietPanel);
 
     const macroList = el("ul", "plain-list");
     macroList.appendChild(el("li", null,
@@ -251,8 +308,18 @@ function renderDiet(diet) {
 /* ---------- RENDER: HYDRATION TAB ---------- */
 function renderHydration(h) {
   hydrationPanel.textContent = "";
+  pendingCounts.hydration = null;
 
-  hydrationPanel.appendChild(el("p", "big-amount", "About " + h.amountMl + " ml every " + h.everyMinutes + " minutes"));
+  // The amount sits in its own span so it can count up
+  const amount = el("p", "big-amount");
+  amount.appendChild(document.createTextNode("About "));
+  const mlNode = el("span", null, String(h.amountMl));
+  amount.appendChild(mlNode);
+  amount.appendChild(document.createTextNode(" ml every " + h.everyMinutes + " minutes"));
+  hydrationPanel.appendChild(amount);
+
+  countUpWhenVisible("hydration", mlNode, Number(h.amountMl), hydrationPanel);
+
   hydrationPanel.appendChild(el(
     "p", "amount-detail",
     "while training or playing, based on your weight and climate. Drink more if you are very thirsty."
@@ -617,6 +684,29 @@ testForm.addEventListener("submit", function (event) {
     testError.textContent = "Something is not right with your details. Go back and check them.";
   }
 });
+
+/* ---------- WELCOME STATS: COUNT UP WHEN SCROLLED INTO VIEW ---------- */
+// Each step takes about a fifth of a second, so small numbers are clearly seen.
+function runWelcomeStats() {
+  document.querySelectorAll("[data-count]").forEach(function (node) {
+    const target = Number(node.dataset.count);
+    countUp(node, target, target * 220, true);
+  });
+}
+
+const statsRow = document.querySelector(".stats");
+
+if (statsRow && "IntersectionObserver" in window) {
+  const statsObserver = new IntersectionObserver(function (entries, observer) {
+    if (entries[0].isIntersecting) {
+      runWelcomeStats();
+      observer.disconnect();
+    }
+  }, { threshold: 0.6 });
+  statsObserver.observe(statsRow);
+} else {
+  runWelcomeStats();
+}
 
 /* ---------- ON LOAD: RESTORE SAVED AND SHARED SETTINGS ---------- */
 // Settings on this device fill the whole form. A shared link fills in
