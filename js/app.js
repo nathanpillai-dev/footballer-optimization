@@ -96,6 +96,12 @@ function nextInList(list, current) {
   return list[(i + 1) % list.length];
 }
 
+// Scrolls to the summary at the top of the results. Does nothing while results are hidden.
+function scrollToSummary() {
+  if (!summaryBox || resultsView.classList.contains("hidden")) return;
+  summaryBox.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 /* ---------- SCREENS AND TABS ---------- */
 // Shows one main screen. Pass "none" to hide them all (used when Learn opens).
 function showScreen(name) {
@@ -117,6 +123,8 @@ function showTab(name) {
     const isMatch = panel.id === "tab-" + name;
     panel.classList.toggle("hidden", !isMatch);
   });
+
+  scrollToSummary();
 }
 
 tabButtons.forEach(function (btn) {
@@ -192,7 +200,7 @@ function showWeek(weekIndex) {
   });
 
   addSource(exercisePanel, plan.source);
-  exercisePanel.scrollTop = 0;
+  scrollToSummary();
 }
 
 /* ---------- RENDER: DIET TAB ---------- */
@@ -204,7 +212,6 @@ function renderDiet(diet) {
   if (diet.energy) {
     const e = diet.energy;
     dietPanel.appendChild(el("p", "big-amount", "About " + e.kcal + " kcal a day"));
-
 
     const macroList = el("ul", "plain-list");
     macroList.appendChild(el("li", null,
@@ -447,6 +454,7 @@ function showResults(state) {
 
   showTab("exercise");
   showScreen("results");
+  scrollToSummary();
   return true;
 }
 

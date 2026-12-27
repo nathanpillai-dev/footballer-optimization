@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2322c55e'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -109,7 +109,7 @@
 
       <form id="player-form">
 
-                <fieldset class="group">
+        <fieldset class="group">
           <legend>About you</legend>
           <div class="grid-4">
             <div class="field">
@@ -200,7 +200,6 @@
 
     <!-- SCREEN 3: STEP 2 OF 3, FITNESS CHECK -->
     <section id="view-test" class="view hidden">
-
       <div class="steps-progress" aria-label="Progress: step 2 of 3">
         <div class="sp-step is-done"><span>&check;</span>Your details</div>
         <div class="sp-step is-current"><span>2</span>Fitness check</div>
@@ -246,13 +245,12 @@
               </div>
               <input type="hidden" id="mile" name="mile">
             </div>
-            </div>
             <div class="field">
               <label for="sprint">100 m (sec)</label>
               <input type="number" id="sprint" name="sprint" min="9.58" max="25" step="0.01" placeholder="e.g. 15.20" required>
             </div>
             <div class="field">
-              <label for="burpees">Burpees in 60 sec</label>
+              <label for="burpees">Burpees (60 s)</label> 
               <input type="number" id="burpees" name="burpees" min="0" max="50" step="1" placeholder="e.g. 14" required>
             </div>
           </div>
@@ -339,6 +337,7 @@
   <footer>
     <p>General guidance only. Not medical advice. Speak to a coach or doctor if unsure.</p>
     <p class="credit">Hero photo by <a href="https://unsplash.com/@omarvellous14" target="_blank" rel="noopener">Omar Ramadan</a> on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</p>
+    <p class="credit">Fitness check photo by <a href="https://www.pexels.com/@franco-monsalvo" target="_blank" rel="noopener">Franco Monsalvo</a> on <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.</p>
   </footer>
 
   <script src="js/data.js"></script>
