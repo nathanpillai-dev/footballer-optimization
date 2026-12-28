@@ -1687,6 +1687,15 @@ input[type="number"]::-webkit-inner-spin-button {
   mask-image: linear-gradient(180deg, #000 0%, #000 45%, rgba(0, 0, 0, 0.6) 70%, transparent 100%);
 }
 
+/* ---------- LEARN PAGE: PHONE FADE ---------- */
+@media (max-width: 640px) {
+  #view-learn::before {
+    background-size: cover;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.5) 85%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.5) 85%, transparent 100%);
+  }
+}
+
 /* ---------- 17. UTILITY ---------- */
 /* Hides any element with the "hidden" class. Keep this LAST. */
 .hidden {
