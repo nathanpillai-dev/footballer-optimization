@@ -1326,6 +1326,29 @@ input[type="number"]::-webkit-inner-spin-button {
     gap: var(--space-4);
   }
 
+    .topbar {
+    flex-wrap: nowrap;
+  }
+
+  .brand {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .brand span:last-child {
+    max-width: 8em;
+    line-height: 1.2;
+  }
+
+  .nav {
+    flex-shrink: 0;
+  }
+
+  /* Phones show icons only. The current screen stays green. */
+  .nav-link .nav-label {
+    display: none;
+  }
+  
   /* Results tabs become a thumb-reach bar at the bottom of the screen */
   .tabs {
     position: fixed;
