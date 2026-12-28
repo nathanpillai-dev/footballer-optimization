@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2322c55e'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -126,8 +126,8 @@
 
       <form id="player-form">
 
-        <fieldset class="group">
-          <legend>About you</legend>
+        <div class="group">
+          <p class="group-title">About you</p>
           <div class="grid-4">
             <div class="field">
               <label for="gender">Gender</label>
@@ -150,10 +150,10 @@
               <input type="number" id="height" name="height" min="120" max="220" required>
             </div>
           </div>
-        </fieldset>
+        </div>
 
-        <fieldset class="group">
-          <legend>Training</legend>
+        <div class="group">
+          <p class="group-title">Training</p>
           <div class="grid-2">
             <div class="field">
               <label for="days">Training days per week</label>
@@ -182,10 +182,10 @@
               </select>
             </div>
           </div>
-        </fieldset>
+        </div>
 
-        <fieldset class="group">
-          <legend>Food and weather</legend>
+        <div class="group">
+          <p class="group-title">Food and weather</p>
           <div class="grid-2">
             <div class="field">
               <label for="climate">Training climate</label>
@@ -205,7 +205,7 @@
               </select>
             </div>
           </div>
-        </fieldset>
+        </div>
 
         <button type="submit" class="btn btn-primary submit-btn">Next: quick fitness check</button>
         <p id="form-error" class="form-error" role="alert"></p>
@@ -251,8 +251,8 @@
 
       <form id="test-form">
 
-        <fieldset class="group">
-          <legend>Your three results</legend>
+        <div class="group">
+          <p class="group-title">Your three results</p>
           <div class="grid-3">
             <div class="field">
               <label for="mile-min">Mile (min : sec)</label>
@@ -271,7 +271,7 @@
               <input type="number" id="burpees" name="burpees" min="0" max="50" step="1" placeholder="e.g. 14" required>
             </div>
           </div>
-        </fieldset>
+        </div>
 
         <button type="submit" class="btn btn-primary submit-btn">Generate my plan</button>
         <p id="test-error" class="form-error" role="alert"></p>
