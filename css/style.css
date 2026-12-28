@@ -1741,6 +1741,14 @@ input[type="number"]::-webkit-inner-spin-button {
   }
 }
 
+/* ---------- FITNESS CHECK: MILE BOXES SAME SIZE AS THE OTHERS ON PHONES ---------- */
+@media (max-width: 480px) {
+  #test-form .mile-split input {
+    padding: 0.625rem 0.15rem;
+    font-size: var(--fs-body);
+  }
+}
+
 /* ---------- 17. UTILITY ---------- */
 /* Hides any element with the "hidden" class. Keep this LAST. */
 .hidden {
