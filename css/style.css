@@ -1749,6 +1749,19 @@ input[type="number"]::-webkit-inner-spin-button {
   }
 }
 
+/* ---------- PHONE: SOLID TAB BAR, FOOTER CLEARS IT ---------- */
+@media (max-width: 640px) {
+  .tabs {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  body:has(#view-results:not(.hidden)) footer {
+    padding-bottom: 6.5rem;
+  }
+}
+
 /* ---------- 17. UTILITY ---------- */
 /* Hides any element with the "hidden" class. Keep this LAST. */
 .hidden {
