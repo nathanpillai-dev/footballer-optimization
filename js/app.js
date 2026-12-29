@@ -253,6 +253,9 @@ function showWeek(weekIndex) {
 
       item.appendChild(name);
       item.appendChild(document.createTextNode(" - " + ex.detail));
+      if (has(COACHING, ex.name)) {
+  item.appendChild(el("span", "cue", " Coaching cue: " + COACHING[ex.name]));
+}
       list.appendChild(item);
     });
     block.appendChild(list);
