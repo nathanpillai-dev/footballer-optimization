@@ -202,6 +202,9 @@ function showWeek(weekIndex) {
       ratingList.appendChild(el("li", null, r.test + ": " + r.result + " (" + r.rating + ")"));
     });
     exercisePanel.appendChild(ratingList);
+    if (has(FITNESS_SOURCE, currentState.gender)) {
+      addSource(exercisePanel, FITNESS_SOURCE[currentState.gender]);
+    }
   }
 
   const weekTabs = el("div", "week-tabs");
@@ -621,6 +624,7 @@ form.addEventListener("submit", function (event) {
   saveState(currentState);
 
   showScreen("test");
+  setUpTest(currentState.gender, currentState.age);
   byId("mile").focus();
 });
 
@@ -644,14 +648,46 @@ function updateMile() {
   const secs = Number(s);
   mileHidden.value = m + ":" + (secs < 10 ? "0" : "") + secs;
 
+  const limits = RECORDS[byId("gender").value];
+  if (!limits) return;
+
   const total = Number(m) * 60 + secs;
-  if (total < RECORDS.mileSec) {
-    mileSec.setCustomValidity("Nobody can beat the mile world record of 3:42.");
+  if (total < limits.mileSec) {
+    const who = byId("gender").value === "female" ? "women's" : "men's";
+    mileSec.setCustomValidity(
+      "Nobody can beat the " + who + " mile world record of " + formatMile(limits.mileSec) + "."
+    );
   }
 }
 
 mileMin.addEventListener("input", updateMile);
 mileSec.addEventListener("input", updateMile);
+
+/* ---------- TEST SCREEN: MATCH IT TO GENDER AND AGE ---------- */
+// Fills the "Strong for ages" lines and sets the input limits.
+function setUpTest(gender, age) {
+  const band = getAgeBand(age);
+  if (!band || !has(FITNESS_NORMS, gender)) return;
+
+  const norms = FITNESS_NORMS[gender][band];
+  const start = "Strong for ages " + band + ": ";
+
+  function setText(id, text) {
+    const node = byId(id);
+    if (node) node.textContent = text;
+  }
+
+  setText("good-mile", start + formatMile(norms.mileSec.advanced) + " or faster");
+  setText("good-sprint", start + norms.sprintSec.advanced.toFixed(2) + " seconds or faster");
+  setText("good-burpees", start + norms.burpees.advanced + " or more");
+  setText("benchmark-note", "The strong benchmarks are not official standards. They are " + FITNESS_SOURCE[gender]);
+
+  byId("sprint").min = RECORDS[gender].sprintSec;
+  byId("burpees").max = RECORDS[gender].burpees;
+
+  // The mile message depends on gender, so check the boxes again
+  updateMile();
+}
 
 /* ---------- STEP 2: FITNESS CHECK, THEN THE PLAN ---------- */
 testForm.addEventListener("submit", function (event) {
@@ -666,6 +702,7 @@ testForm.addEventListener("submit", function (event) {
   }
 
   const fitness = getFitnessLevel(
+    state.gender,
     state.age,
     byId("mile").value,
     byId("sprint").value,
@@ -673,7 +710,10 @@ testForm.addEventListener("submit", function (event) {
   );
 
   if (!fitness) {
-    testError.textContent = "Please check your fitness results. Mile time as minutes and seconds, like 8:30, and no faster than 3:42. Sprint between 9.58 and 25 seconds. Burpees a whole number from 0 to 50.";
+    const limits = RECORDS[state.gender] || RECORDS.male;
+    testError.textContent = "Please check your fitness results. Mile time as minutes and seconds, like 8:30, and no faster than " +
+      formatMile(limits.mileSec) + ". Sprint between " + limits.sprintSec +
+      " and 25 seconds. Burpees a whole number from 0 to " + limits.burpees + ".";
     return;
   }
 

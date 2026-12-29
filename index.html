@@ -227,28 +227,27 @@
       <h2 class="screen-title">Quick fitness check</h2>
       <p class="intro-text">These three tests set your starting level. Warm up first, and stop straight away if you feel unwell or dizzy. Do them on a field or a flat, safe space.</p>
 
-      <div class="test-cards">
+            <div class="test-cards">
         <div class="test-card">
           <span class="test-num">1</span>
           <h3>Mile</h3>
           <p>Run one mile (about 1.6 km) on a track or a measured loop. Time it and enter it as minutes and seconds.</p>
-          <p class="test-good">Strong for ages 15-17: 7:00 or faster</p>
+          <p class="test-good" id="good-mile"></p>
         </div>
         <div class="test-card">
           <span class="test-num">2</span>
           <h3>100 m sprint</h3>
           <p>Sprint 100 metres from a standing start, timed with a stopwatch. Enter the time in seconds, to two decimal places.</p>
-          <p class="test-good">Strong for ages 15-17: 13.80 seconds or faster</p>
+          <p class="test-good" id="good-sprint"></p>
         </div>
         <div class="test-card">
           <span class="test-num">3</span>
           <h3>Burpees</h3>
           <p>Count full burpees (down, push-up, jump up) in 60 seconds. Only count the ones with good form.</p>
-          <p class="test-good">Strong for ages 15-17: 25 or more</p>
+          <p class="test-good" id="good-burpees"></p>
         </div>
       </div>
-      <p class="benchmark-note">The strong benchmarks are rough guides for each age group, not official standards.</p>
-
+      <p class="benchmark-note" id="benchmark-note"></p>
       <form id="test-form">
 
         <div class="group">

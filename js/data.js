@@ -272,26 +272,53 @@ const INJURY_SHARED = {
 const EXERCISE_SOURCE = "Bujnovsky et al. (2019), Sports 7(2): 46, and Causevic et al. (2025), Sensors 25(18): 5825. Both studies found that physical demands differ by playing position.";
 
 /* ---------- 8. FITNESS CHECK (sets the starting level) ---------- */
-// Cut-offs are rough approximations for footballers aged 12-20, NOT taken from a source yet.
+// Male cut-offs are rough estimates for footballers aged 12-20, not from a source yet.
 // Check them with your expert before presenting the project.
+// Female cut-offs are the male ones scaled by the girl to boy speed ratio at each age
+// in Tonnessen et al. (2015): 60 m ratio for the sprint, 800 m ratio for the mile.
+// The study has no burpee data, so burpees also use the 800 m ratio as an estimate.
 // Mile times are in seconds (450 = 7:30). Sprint times are in seconds. Burpees are reps in 60 seconds.
 // "advanced" is the score a player needs for 2 points, "intermediate" for 1 point.
 const FITNESS_NORMS = {
-  "12-14": {
-    mileSec: { advanced: 450, intermediate: 570 },
-    sprintSec: { advanced: 15.0, intermediate: 17.0 },
-    burpees: { advanced: 20, intermediate: 12 }
+  male: {
+    "12-14": {
+      mileSec: { advanced: 450, intermediate: 570 },
+      sprintSec: { advanced: 15.0, intermediate: 17.0 },
+      burpees: { advanced: 20, intermediate: 12 }
+    },
+    "15-17": {
+      mileSec: { advanced: 420, intermediate: 525 },
+      sprintSec: { advanced: 13.8, intermediate: 15.5 },
+      burpees: { advanced: 25, intermediate: 15 }
+    },
+    "18-20": {
+      mileSec: { advanced: 390, intermediate: 495 },
+      sprintSec: { advanced: 13.0, intermediate: 14.8 },
+      burpees: { advanced: 30, intermediate: 18 }
+    }
   },
-  "15-17": {
-    mileSec: { advanced: 420, intermediate: 525 },
-    sprintSec: { advanced: 13.8, intermediate: 15.5 },
-    burpees: { advanced: 25, intermediate: 15 }
-  },
-  "18-20": {
-    mileSec: { advanced: 390, intermediate: 495 },
-    sprintSec: { advanced: 13.0, intermediate: 14.8 },
-    burpees: { advanced: 30, intermediate: 18 }
+  female: {
+    "12-14": {
+      mileSec: { advanced: 480, intermediate: 605 },
+      sprintSec: { advanced: 15.6, intermediate: 17.7 },
+      burpees: { advanced: 19, intermediate: 11 }
+    },
+    "15-17": {
+      mileSec: { advanced: 475, intermediate: 595 },
+      sprintSec: { advanced: 15.0, intermediate: 16.8 },
+      burpees: { advanced: 22, intermediate: 13 }
+    },
+    "18-20": {
+      mileSec: { advanced: 455, intermediate: 575 },
+      sprintSec: { advanced: 14.3, intermediate: 16.3 },
+      burpees: { advanced: 26, intermediate: 15 }
+    }
   }
+};
+
+const FITNESS_SOURCE = {
+  male: "rough estimates for footballers aged 12 to 20, not from a published source.",
+  female: "estimates made by scaling our male benchmarks with the sex differences in Tonnessen et al. (2015), PLOS ONE 10(6): e0129014. That study measured 60 m and 800 m in top Norwegian athletes. The burpee figures are our own estimate from the 800 m difference."
 };
 
 const LEVEL_LABELS = {

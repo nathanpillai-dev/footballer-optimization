@@ -134,27 +134,35 @@ function ratePoints(value, rule, lowerIsBetter) {
 
 // World records are used as the limits: nobody can enter a result better than these.
 const RECORDS = {
-  mileSec: 222,      // 3:42, rounded down from Josh Kerr's 3:42.66 (2026)
-  sprintSec: 9.58,   // Usain Bolt, 100 m, 2009
-  burpees: 50        // Most burpees in one minute (male), He Xu, 2024
+  male: {
+    mileSec: 222,      // 3:42, rounded down from Josh Kerr's 3:42.66 (2026)
+    sprintSec: 9.58,   // Usain Bolt, 100 m, 2009
+    burpees: 50        // Most burpees in one minute (male), He Xu, 2024
+  },
+  female: {
+    mileSec: 247,      // 4:07, rounded down from Faith Kipyegon's 4:07.64 (2023)
+    sprintSec: 10.49,  // Florence Griffith-Joyner, 100 m, 1988
+    burpees: 44        // Most burpees in one minute (female), Hayley Payton, 2022
+  }
 };
 
 // Works out the starting level from the three tests.
 // Returns { level, ratings } or null if any input is invalid.
 // Total points: 0-1 beginner, 2-4 intermediate, 5-6 advanced.
-function getFitnessLevel(age, mileText, sprintSec, burpees) {
+function getFitnessLevel(gender, age, mileText, sprintSec, burpees) {
   const band = getAgeBand(age);
-  if (!band) return null;
+  if (!band || !has(RECORDS, gender)) return null;
+  const limits = RECORDS[gender];
 
   const mile = parseMileSeconds(mileText);
   const sprint = Number(sprintSec);
   const reps = Number(burpees);
 
-  if (mile === null || mile < RECORDS.mileSec) return null;
-  if (!(sprint >= RECORDS.sprintSec && sprint <= 25)) return null;
-  if (!Number.isInteger(reps) || reps < 0 || reps > RECORDS.burpees) return null;
+  if (mile === null || mile < limits.mileSec) return null;
+  if (!(sprint >= limits.sprintSec && sprint <= 25)) return null;
+  if (!Number.isInteger(reps) || reps < 0 || reps > limits.burpees) return null;
 
-  const norms = FITNESS_NORMS[band];
+  const norms = FITNESS_NORMS[gender][band];
   const mileP = ratePoints(mile, norms.mileSec, true);
   const sprintP = ratePoints(sprint, norms.sprintSec, true);
   const repsP = ratePoints(reps, norms.burpees, false);
@@ -304,8 +312,7 @@ function buildHydration(position, weightKg, climate) {
 /* ---------- 8. BUILD THE DIET ADVICE ---------- */
 // Energy need uses the nutrition expert's equations, as written.
 // Returns null if gender, age, weight or height is missing.
-// VERIFY: the girls' equation ends in +25 here, as given. The published
-// equation uses +20 for girls. Check before presenting.
+// The + 25 at the end is correct for ages 9 to 18 (Institute of Medicine, 2005).
 function getEnergyNeed(gender, age, weightKg, heightCm) {
   const a = Number(age);
   const w = Number(weightKg);
