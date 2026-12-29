@@ -240,7 +240,18 @@ function showWeek(weekIndex) {
     const list = el("ul", "exercise-list");
     day.exercises.forEach(function (ex) {
       const item = el("li");
-      item.appendChild(el("strong", null, ex.name));
+      const name = el("strong", null, ex.name);
+
+      if (has(VIDEOS, ex.name)) {
+        name.textContent = "";
+        const link = el("a", null, ex.name);
+        link.href = VIDEOS[ex.name];
+        link.target = "_blank";
+        link.rel = "noopener";
+        name.appendChild(link);
+      }
+
+      item.appendChild(name);
       item.appendChild(document.createTextNode(" - " + ex.detail));
       list.appendChild(item);
     });

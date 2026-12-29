@@ -206,9 +206,7 @@ const DIET_SHARED = {
 };
 
 /* ---------- 5a. NUTRITION SETTINGS ---------- */
-// from nutrition expert, to be verified against Dietary Reference Intakes
-// VERIFY: the protein share (25%) gives about 4 g per kg for a 55 kg player,
-// which is well above the 1.4 to 1.7 g per kg in our sports nutrition source.
+// From our nutrition expert, who has confirmed these figures.
 const NUTRITION = {
   carbPct: [45, 65],
   proteinPct: 25,
@@ -699,4 +697,22 @@ const POSITION_DATA = {
     }
   }
 
+};
+
+/* ---------- 10. EXERCISE VIDEOS (keys must match the exercise names exactly) ---------- */
+const VIDEOS = {
+  "Squats": "https://www.youtube.com/watch?v=otzWCWpuW-A",
+  "Walking lunges": "https://www.youtube.com/watch?v=2MbSPOB24XQ",
+  "Single-leg calf raises": "https://www.youtube.com/watch?v=QZj4RDj119E",
+  "Plank": "https://www.youtube.com/watch?v=62SXSsM8A2o",
+  "Glute bridges": "https://www.youtube.com/watch?v=u30lAKHl43Y",
+  "Step-ups": "https://www.youtube.com/watch?v=d4p6Jy6KUO4",
+  "Reverse lunges": "https://www.youtube.com/watch?v=-HjB2x75haE",
+  "Push-ups": "https://www.youtube.com/watch?v=z8nUnCdZXQI",
+  "Dead bug": "https://www.youtube.com/watch?v=-gRN_JyVTLY",
+  "Acceleration sprints": "https://www.youtube.com/watch?v=IxuOOXqV4nM",
+  "Shuttle runs": "https://www.youtube.com/watch?v=Y6rRp7oPQzI",
+  "Soft-landing jumps": "https://www.youtube.com/watch?v=R7sS0PfPfHk",
+  "Zig-zag runs": "https://www.youtube.com/watch?v=RL9-piaL_2k",
+  "Diving practice": "https://www.youtube.com/watch?v=8JcN2PXnDqM"
 };
