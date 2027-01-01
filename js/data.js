@@ -100,9 +100,9 @@ const SHARED_SESSIONS = {
     title: "Recovery",
     focus: "Help your body repair and adapt",
     exercises: [
-      { name: "Easy walk or light jog", detail: "10-15 minutes at a pace where you can chat." },
-      { name: "Leg stretches", detail: "Hamstrings, quads, calves and hip flexors. Hold each for 30 seconds." },
-      { name: "Mobility moves", detail: "Leg swings and hip circles, 10 each side." }
+      { name: "Easy walk or light jog", detail: "1 session of 10-15 minutes at a pace where you can chat. No rest needed." },
+      { name: "Leg stretches", detail: "Hamstrings, quads, calves and hip flexors. Hold each for 30 seconds, 2 rounds per leg." },
+      { name: "Mobility moves", detail: "Leg swings and hip circles, 10 each side, 2 rounds. Rest 30 seconds between rounds." }
     ]
   }
 };
@@ -354,39 +354,39 @@ const POSITION_DATA = {
         title: "Speed",
         focus: "Explosive runs up and down the touchline",
         exercises: [
-          { name: "Acceleration sprints", detail: "6 x 20m from a standing start. Walk back to recover." },
-          { name: "Flying sprints", detail: "4 x 30m, building to top speed. Rest 90 seconds." },
-          { name: "Backpedal and sprint", detail: "5 x (15m backwards, turn, 15m sprint forwards)." },
-          { name: "Overlap runs", detail: "Jog 10m, then sprint 30m along the touchline. 6 reps." }
+          { name: "Acceleration sprints", detail: "6 sprints of 20m from a standing start. Walk back and rest 60 seconds between each." },
+          { name: "Flying sprints", detail: "4 sprints of 30m, building to top speed. Rest 90 seconds between each." },
+          { name: "Backpedal and sprint", detail: "5 rounds: 15m backwards, turn, then 15m sprint forwards. Rest 60 seconds between rounds." },
+          { name: "Overlap runs", detail: "6 runs: jog 10m, then sprint 30m along the touchline. Rest 60 seconds between runs." }
         ]
       },
       endurance: {
         title: "Endurance",
         focus: "Repeated hard running for the whole match",
         exercises: [
-          { name: "Interval runs", detail: "6 x 1 minute hard running, 1 minute walking between." },
-          { name: "Shuttle runs", detail: "20m out and back 4 times without stopping. Rest 60 seconds. Repeat 5 times." },
-          { name: "Easy base jog", detail: "15-20 minutes at a comfortable pace." }
+          { name: "Interval runs", detail: "6 intervals of 1 minute hard running, then 1 minute walking. The walk is your rest." },
+          { name: "Shuttle runs", detail: "5 sets of 20m out and back, 4 times without stopping. Rest 60 seconds between sets." },
+          { name: "Easy base jog", detail: "1 session of 15-20 minutes at a comfortable pace. No rest needed." }
         ]
       },
       strength: {
         title: "Strength",
         focus: "Strong legs and core for tackling and changing direction",
         exercises: [
-          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up." },
-          { name: "Walking lunges", detail: "Step forward and keep your front knee over your ankle." },
-          { name: "Single-leg calf raises", detail: "Hold a wall for balance. Lift slowly." },
-          { name: "Plank", detail: "Hold a straight line from head to heels." }
+          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up. Rest 60 to 90 seconds between sets." },
+          { name: "Walking lunges", detail: "Step forward and keep your front knee over your ankle. Rest 60 to 90 seconds between sets." },
+          { name: "Single-leg calf raises", detail: "Hold a wall for balance. Lift slowly. Rest 60 seconds between sets." },
+          { name: "Plank", detail: "Hold a straight line from head to heels for 30 seconds. Rest 30 to 60 seconds between holds." }
         ]
       },
       agility: {
         title: "Agility",
         focus: "Quick direction changes and 1v1 defending",
         exercises: [
-          { name: "Side-shuffle cones", detail: "5 cones, 2m apart. Shuffle through facing forward. 4 rounds." },
-          { name: "Zig-zag runs", detail: "Run a zig-zag through 6 cones as fast as you can. 4 rounds." },
-          { name: "Jockeying drill", detail: "A partner dribbles at you. Back up on your toes for 30 seconds. 4 rounds." },
-          { name: "Pressure, cover and balance", detail: "With two teammates, practise your shape: the closest player pressures the ball, the second covers behind, and the third balances the far side. Swap roles every 2 minutes." }
+          { name: "Side-shuffle cones", detail: "4 rounds through 5 cones, 2m apart, shuffling and facing forward. Rest 60 seconds between rounds." },
+          { name: "Zig-zag runs", detail: "4 rounds through 6 cones as fast as you can. Rest 60 seconds between rounds." },
+          { name: "Jockeying drill", detail: "4 rounds of 30 seconds backing up on your toes while a partner dribbles at you. Rest 60 seconds between rounds." },
+          { name: "Pressure, cover and balance", detail: "With two teammates, practise your shape for 10 minutes in total. Swap roles every 2 minutes." }
         ]
       }
     }
@@ -406,39 +406,39 @@ const POSITION_DATA = {
         title: "Speed",
         focus: "Short, sharp bursts and recovery runs",
         exercises: [
-          { name: "Short sprints", detail: "8 x 10m from a standing start. Walk back to recover." },
-          { name: "Turn and chase", detail: "Jog forwards, turn on a signal and sprint 20m. 6 reps." },
-          { name: "Backpedal to sprint", detail: "5 x (10m backwards, turn, 20m sprint)." }
+          { name: "Short sprints", detail: "8 sprints of 10m from a standing start. Walk back and rest 45 to 60 seconds between each." },
+          { name: "Turn and chase", detail: "6 reps: jog forwards, turn on a signal and sprint 20m. Rest 60 seconds between reps." },
+          { name: "Backpedal to sprint", detail: "5 reps: 10m backwards, turn, then a 20m sprint. Rest 60 seconds between reps." }
         ]
       },
       endurance: {
         title: "Endurance",
         focus: "Staying sharp for the whole match",
         exercises: [
-          { name: "Interval runs", detail: "5 x 1 minute steady-hard running, 90 seconds walking between." },
-          { name: "Shuttle runs", detail: "10m, 20m and 30m out and back. Rest 60 seconds. Repeat 4 times." },
-          { name: "Easy base jog", detail: "15 minutes at a comfortable pace." }
+          { name: "Interval runs", detail: "5 intervals of 1 minute steady-hard running, then 90 seconds walking. The walk is your rest." },
+          { name: "Shuttle runs", detail: "4 sets of 10m, 20m and 30m out and back. Rest 60 seconds between sets." },
+          { name: "Easy base jog", detail: "1 session of 15 minutes at a comfortable pace. No rest needed." }
         ]
       },
       strength: {
         title: "Strength",
         focus: "Winning headers and tackles",
         exercises: [
-          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up." },
-          { name: "Step-ups", detail: "Use a sturdy step or bench. Drive through your heel." },
-          { name: "Glute bridges", detail: "Squeeze at the top for 2 seconds." },
-          { name: "Plank and side plank", detail: "Hold 20-30 seconds each side." },
-          { name: "Soft-landing jumps", detail: "Jump up and land softly with bent knees. 6 reps." }
+          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up. Rest 60 to 90 seconds between sets." },
+          { name: "Step-ups", detail: "Use a sturdy step or bench. Drive through your heel. Rest 60 to 90 seconds between sets." },
+          { name: "Glute bridges", detail: "Squeeze at the top for 2 seconds. Rest 60 seconds between sets." },
+          { name: "Plank and side plank", detail: "Hold 20-30 seconds each side. Rest 30 to 60 seconds between holds." },
+          { name: "Soft-landing jumps", detail: "6 jumps per set. Jump up and land softly with bent knees. Rest 60 to 90 seconds between sets." }
         ]
       },
       agility: {
         title: "Agility",
         focus: "Turning quickly and staying balanced",
         exercises: [
-          { name: "Side-shuffle and turn", detail: "Shuffle 5m, turn and sprint 10m. 6 reps." },
-          { name: "Cone footwork", detail: "Quick feet through 6 cones, then a 10m sprint. 4 rounds." },
-          { name: "Header practice", detail: "With a coach, practise timing a jump to meet a thrown ball. 8 reps." },
-          { name: "Pressure, cover and balance", detail: "With two teammates, practise your shape: the closest player pressures the ball, the second covers behind, and the third balances the far side. Swap roles every 2 minutes." }
+          { name: "Side-shuffle and turn", detail: "6 reps: shuffle 5m, turn and sprint 10m. Rest 60 seconds between reps." },
+          { name: "Cone footwork", detail: "4 rounds through 6 cones, then a 10m sprint. Rest 60 seconds between rounds." },
+          { name: "Header practice", detail: "8 reps with a coach, timing a jump to meet a thrown ball. Rest 30 to 45 seconds between reps." },
+          { name: "Pressure, cover and balance", detail: "With two teammates, practise your shape for 10 minutes in total. Swap roles every 2 minutes." }
         ]
       }
     }
@@ -458,37 +458,37 @@ const POSITION_DATA = {
         title: "Speed",
         focus: "Quick bursts to get on the ball and support play",
         exercises: [
-          { name: "Short bursts", detail: "8 x 15m from a jog. Walk back to recover." },
-          { name: "Pass and sprint", detail: "Pass to a partner, sprint 20m to receive it back. 6 reps." },
-          { name: "Third-man run", detail: "Jog, then sprint 25m into space on a signal. 5 reps." }
+          { name: "Short bursts", detail: "8 bursts of 15m from a jog. Walk back and rest 45 to 60 seconds between each." },
+          { name: "Pass and sprint", detail: "6 reps: pass to a partner, then sprint 20m to receive it back. Rest 60 seconds between reps." },
+          { name: "Third-man run", detail: "5 reps: jog, then sprint 25m into space on a signal. Rest 60 seconds between reps." }
         ]
       },
       endurance: {
         title: "Endurance",
         focus: "Box-to-box running for the whole match",
         exercises: [
-          { name: "Long intervals", detail: "5 x 3 minutes steady-hard running, 1 minute walking between." },
-          { name: "Shuttle runs", detail: "20m out and back 6 times without stopping. Rest 60 seconds. Repeat 5 times." },
-          { name: "Steady run", detail: "20 minutes at a pace where you can still talk." }
+          { name: "Long intervals", detail: "5 intervals of 3 minutes steady-hard running, then 1 minute walking. The walk is your rest." },
+          { name: "Shuttle runs", detail: "5 sets of 20m out and back, 6 times without stopping. Rest 60 seconds between sets." },
+          { name: "Steady run", detail: "1 run of 20 minutes at a pace where you can still talk. No rest needed." }
         ]
       },
       strength: {
         title: "Strength",
         focus: "A strong base for running, turning and tackling",
         exercises: [
-          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up." },
-          { name: "Reverse lunges", detail: "Step back and keep your front knee over your ankle." },
-          { name: "Step-ups", detail: "Use a sturdy step or bench. Drive through your heel." },
-          { name: "Dead bug", detail: "Lie on your back and move opposite arm and leg slowly. Keep your back flat." }
+          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up. Rest 60 to 90 seconds between sets." },
+          { name: "Reverse lunges", detail: "Step back and keep your front knee over your ankle. Rest 60 to 90 seconds between sets." },
+          { name: "Step-ups", detail: "Use a sturdy step or bench. Drive through your heel. Rest 60 to 90 seconds between sets." },
+          { name: "Dead bug", detail: "8 reps each side. Move slowly and keep your back flat. Rest 45 to 60 seconds between sets." }
         ]
       },
       agility: {
         title: "Agility",
         focus: "Turning quickly and finding space",
         exercises: [
-          { name: "Dribble and turn", detail: "Dribble 10m, turn, dribble back. 6 reps." },
-          { name: "Cone weave", detail: "Weave through 6 cones with the ball, then pass. 4 rounds." },
-          { name: "Check-and-go", detail: "Jog forwards, check back, then sprint away on a signal. 6 reps." }
+          { name: "Dribble and turn", detail: "6 reps: dribble 10m, turn, dribble back. Rest 60 seconds between reps." },
+          { name: "Cone weave", detail: "4 rounds through 6 cones with the ball, then pass. Rest 60 seconds between rounds." },
+          { name: "Check-and-go", detail: "6 reps: jog forwards, check back, then sprint away on a signal. Rest 60 seconds between reps." }
         ]
       }
     }
@@ -508,38 +508,38 @@ const POSITION_DATA = {
         title: "Speed and reactions",
         focus: "Fast first steps and quick reactions",
         exercises: [
-          { name: "Short sprints", detail: "8 x 5m from a ready stance. Walk back to recover." },
-          { name: "Reaction catches", detail: "A partner throws a ball off a wall for you to catch. 10 reps, 3 rounds." },
-          { name: "Sprint to claim", detail: "Start on your line, sprint 10m to claim a cross. 6 reps." },
-          { name: "Jump and catch", detail: "Jump to catch a thrown ball at full stretch. 8 reps." }
+          { name: "Short sprints", detail: "8 sprints of 5m from a ready stance. Walk back and rest 45 to 60 seconds between each." },
+          { name: "Reaction catches", detail: "10 catches per round, 3 rounds. A partner throws a ball off a wall for you to catch. Rest 60 seconds between rounds." },
+          { name: "Sprint to claim", detail: "6 sprints of 10m to claim a cross from your line. Rest 60 seconds between sprints." },
+          { name: "Jump and catch", detail: "8 jumps to catch a thrown ball at full stretch. Rest 45 seconds between jumps." }
         ]
       },
       endurance: {
         title: "Endurance",
         focus: "Staying alert and sharp for the whole match",
         exercises: [
-          { name: "Easy base jog", detail: "15 minutes at a comfortable pace." },
-          { name: "Interval runs", detail: "4 x 1 minute steady running, 90 seconds walking between." },
-          { name: "Shuttle runs", detail: "10m out and back for 30 seconds. Rest 60 seconds. Repeat 4 times." }
+          { name: "Easy base jog", detail: "1 session of 15 minutes at a comfortable pace. No rest needed." },
+          { name: "Interval runs", detail: "4 intervals of 1 minute steady running, then 90 seconds walking. The walk is your rest." },
+          { name: "Shuttle runs", detail: "4 sets of 10m out and back for 30 seconds. Rest 60 seconds between sets." }
         ]
       },
       strength: {
         title: "Strength",
         focus: "Strong legs, shoulders and core for diving and jumping",
         exercises: [
-          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up." },
-          { name: "Push-ups", detail: "Use your knees or a wall at first. Keep your body in a straight line." },
-          { name: "Plank", detail: "Hold a straight line from head to heels." },
-          { name: "Single-leg balance", detail: "30 seconds each leg. Close your eyes once it feels easy." }
+          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up. Rest 60 to 90 seconds between sets." },
+          { name: "Push-ups", detail: "Use your knees or a wall at first. Keep your body in a straight line. Rest 60 seconds between sets." },
+          { name: "Plank", detail: "Hold a straight line from head to heels. Rest 30 to 60 seconds between holds." },
+          { name: "Single-leg balance", detail: "3 holds of 30 seconds each leg. Close your eyes once it feels easy. Rest 30 seconds between holds." }
         ]
       },
       agility: {
         title: "Agility and handling",
         focus: "Moving across the goal and getting down to the ball",
         exercises: [
-          { name: "Goal-width shuffles", detail: "Shuffle side to side across the goal without crossing your feet. 6 rounds." },
-          { name: "Cone footwork", detail: "Quick feet through 6 cones, then set and catch a ball. 4 rounds." },
-          { name: "Diving practice", detail: "Only on soft grass or a mat, with a coach there. 5 dives each side." }
+          { name: "Goal-width shuffles", detail: "6 rounds, shuffling side to side across the goal without crossing your feet. Rest 60 seconds between rounds." },
+          { name: "Cone footwork", detail: "4 rounds through 6 cones, then set and catch a ball. Rest 60 seconds between rounds." },
+          { name: "Diving practice", detail: "5 dives each side, only on soft grass or a mat, with a coach there. Rest 60 seconds between dives." }
         ]
       }
     }
@@ -559,38 +559,38 @@ const POSITION_DATA = {
         title: "Speed",
         focus: "Top speed and repeated sprints down the wing",
         exercises: [
-          { name: "Acceleration sprints", detail: "6 x 20m from a standing start. Walk back to recover." },
-          { name: "Flying sprints", detail: "5 x 30m, building to top speed. Rest 90 seconds." },
-          { name: "Sprint with the ball", detail: "Push the ball 10m ahead and sprint after it. 6 reps." },
-          { name: "Repeat sprints", detail: "6 x 20m with 30 seconds rest between. Rest 2 minutes, then repeat once." }
+          { name: "Acceleration sprints", detail: "6 sprints of 20m from a standing start. Walk back and rest 60 seconds between each." },
+          { name: "Flying sprints", detail: "5 sprints of 30m, building to top speed. Rest 90 seconds between each." },
+          { name: "Sprint with the ball", detail: "6 reps: push the ball 10m ahead and sprint after it. Rest 60 seconds between reps." },
+          { name: "Repeat sprints", detail: "6 sprints of 20m with 30 seconds rest between each. Then rest 2 minutes and repeat the set once." }
         ]
       },
       endurance: {
         title: "Endurance",
         focus: "Keeping your sprint speed late in the match",
         exercises: [
-          { name: "Interval runs", detail: "6 x 1 minute hard running, 1 minute walking between." },
-          { name: "Shuttle runs", detail: "20m out and back 4 times without stopping. Rest 60 seconds. Repeat 5 times." },
-          { name: "Easy base jog", detail: "15-20 minutes at a comfortable pace." }
+          { name: "Interval runs", detail: "6 intervals of 1 minute hard running, then 1 minute walking. The walk is your rest." },
+          { name: "Shuttle runs", detail: "5 sets of 20m out and back, 4 times without stopping. Rest 60 seconds between sets." },
+          { name: "Easy base jog", detail: "1 session of 15-20 minutes at a comfortable pace. No rest needed." }
         ]
       },
       strength: {
         title: "Strength",
         focus: "Strong legs for sprinting and turning",
         exercises: [
-          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up." },
-          { name: "Reverse lunges", detail: "Step back and keep your front knee over your ankle." },
-          { name: "Single-leg calf raises", detail: "Hold a wall for balance. Lift slowly." },
-          { name: "Glute bridges", detail: "Squeeze at the top for 2 seconds." }
+          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up. Rest 60 to 90 seconds between sets." },
+          { name: "Reverse lunges", detail: "Step back and keep your front knee over your ankle. Rest 60 to 90 seconds between sets." },
+          { name: "Single-leg calf raises", detail: "Hold a wall for balance. Lift slowly. Rest 60 seconds between sets." },
+          { name: "Glute bridges", detail: "Squeeze at the top for 2 seconds. Rest 60 seconds between sets." }
         ]
       },
       agility: {
         title: "Agility",
         focus: "Beating a defender with quick changes of direction",
         exercises: [
-          { name: "Dribble and cut", detail: "Dribble at a cone, cut sharply past it and sprint 10m. 6 reps each side." },
-          { name: "Zig-zag runs", detail: "Run a zig-zag through 6 cones as fast as you can. 4 rounds." },
-          { name: "1v1 practice", detail: "Take on a partner defender for 10 seconds, then swap. 6 rounds." }
+          { name: "Dribble and cut", detail: "6 reps each side: dribble at a cone, cut sharply past it and sprint 10m. Rest 60 seconds between reps." },
+          { name: "Zig-zag runs", detail: "4 rounds through 6 cones as fast as you can. Rest 60 seconds between rounds." },
+          { name: "1v1 practice", detail: "6 rounds of 10 seconds against a partner defender, then swap. Rest 60 seconds between rounds." }
         ]
       }
     }
@@ -610,38 +610,38 @@ const POSITION_DATA = {
         title: "Speed",
         focus: "A sharp first step to get away from defenders",
         exercises: [
-          { name: "Short sprints", detail: "8 x 10m from a standing start. Walk back to recover." },
-          { name: "Run in behind", detail: "Jog, then sprint 25m onto a pass from a partner. 6 reps." },
-          { name: "Sprint and shoot", detail: "Sprint 15m onto a rolled ball and shoot. 6 reps." }
+          { name: "Short sprints", detail: "8 sprints of 10m from a standing start. Walk back and rest 45 to 60 seconds between each." },
+          { name: "Run in behind", detail: "6 reps: jog, then sprint 25m onto a pass from a partner. Rest 60 seconds between reps." },
+          { name: "Sprint and shoot", detail: "6 reps: sprint 15m onto a rolled ball and shoot. Rest 60 seconds between reps." }
         ]
       },
       endurance: {
         title: "Endurance",
         focus: "Pressing and making repeated runs",
         exercises: [
-          { name: "Interval runs", detail: "5 x 1 minute hard running, 90 seconds walking between." },
-          { name: "Shuttle runs", detail: "20m out and back 4 times without stopping. Rest 60 seconds. Repeat 4 times." },
-          { name: "Easy base jog", detail: "15 minutes at a comfortable pace." }
+          { name: "Interval runs", detail: "5 intervals of 1 minute hard running, then 90 seconds walking. The walk is your rest." },
+          { name: "Shuttle runs", detail: "4 sets of 20m out and back, 4 times without stopping. Rest 60 seconds between sets." },
+          { name: "Easy base jog", detail: "1 session of 15 minutes at a comfortable pace. No rest needed." }
         ]
       },
       strength: {
         title: "Strength",
         focus: "Power to hold off defenders and shoot",
         exercises: [
-          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up." },
-          { name: "Step-ups", detail: "Use a sturdy step or bench. Drive through your heel." },
-          { name: "Glute bridges", detail: "Squeeze at the top for 2 seconds." },
-          { name: "Plank and side plank", detail: "Hold 20-30 seconds each side." },
-          { name: "Soft-landing jumps", detail: "Jump up and land softly with bent knees. 6 reps." }
+          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up. Rest 60 to 90 seconds between sets." },
+          { name: "Step-ups", detail: "Use a sturdy step or bench. Drive through your heel. Rest 60 to 90 seconds between sets." },
+          { name: "Glute bridges", detail: "Squeeze at the top for 2 seconds. Rest 60 seconds between sets." },
+          { name: "Plank and side plank", detail: "Hold 20-30 seconds each side. Rest 30 to 60 seconds between holds." },
+          { name: "Soft-landing jumps", detail: "6 jumps per set. Jump up and land softly with bent knees. Rest 60 to 90 seconds between sets." }
         ]
       },
       agility: {
         title: "Agility",
         focus: "Turning quickly and finishing",
         exercises: [
-          { name: "Check and turn", detail: "Jog forwards, check back, turn and sprint 10m. 6 reps." },
-          { name: "Cone footwork and shot", detail: "Quick feet through 5 cones, then shoot. 6 rounds." },
-          { name: "Hold-up turn", detail: "With a partner pressing lightly, receive the ball, turn and pass. 8 reps." }
+          { name: "Check and turn", detail: "6 reps: jog forwards, check back, turn and sprint 10m. Rest 60 seconds between reps." },
+          { name: "Cone footwork and shot", detail: "6 rounds through 5 cones, then shoot. Rest 60 seconds between rounds." },
+          { name: "Hold-up turn", detail: "8 reps with a partner pressing lightly: receive the ball, turn and pass. Rest 30 to 45 seconds between reps." }
         ]
       }
     }
@@ -661,37 +661,37 @@ const POSITION_DATA = {
         title: "Speed",
         focus: "A quick first step and good top speed",
         exercises: [
-          { name: "Acceleration sprints", detail: "6 x 20m from a standing start. Walk back to recover." },
-          { name: "Flying sprints", detail: "4 x 30m, building to top speed. Rest 90 seconds." },
-          { name: "Sprint with the ball", detail: "Push the ball 10m ahead and sprint after it. 5 reps." }
+          { name: "Acceleration sprints", detail: "6 sprints of 20m from a standing start. Walk back and rest 60 seconds between each." },
+          { name: "Flying sprints", detail: "4 sprints of 30m, building to top speed. Rest 90 seconds between each." },
+          { name: "Sprint with the ball", detail: "5 reps: push the ball 10m ahead and sprint after it. Rest 60 seconds between reps." }
         ]
       },
       endurance: {
         title: "Endurance",
         focus: "Staying strong for the whole match",
         exercises: [
-          { name: "Interval runs", detail: "5 x 1 minute hard running, 90 seconds walking between." },
-          { name: "Shuttle runs", detail: "20m out and back 4 times without stopping. Rest 60 seconds. Repeat 4 times." },
-          { name: "Steady run", detail: "15-20 minutes at a pace where you can still talk." }
+          { name: "Interval runs", detail: "5 intervals of 1 minute hard running, then 90 seconds walking. The walk is your rest." },
+          { name: "Shuttle runs", detail: "4 sets of 20m out and back, 4 times without stopping. Rest 60 seconds between sets." },
+          { name: "Steady run", detail: "1 run of 15-20 minutes at a pace where you can still talk. No rest needed." }
         ]
       },
       strength: {
         title: "Strength",
         focus: "A strong base for every position",
         exercises: [
-          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up." },
-          { name: "Walking lunges", detail: "Step forward and keep your front knee over your ankle." },
-          { name: "Glute bridges", detail: "Squeeze at the top for 2 seconds." },
-          { name: "Plank", detail: "Hold a straight line from head to heels." }
+          { name: "Squats", detail: "Feet shoulder-width apart. Keep your chest up. Rest 60 to 90 seconds between sets." },
+          { name: "Walking lunges", detail: "Step forward and keep your front knee over your ankle. Rest 60 to 90 seconds between sets." },
+          { name: "Glute bridges", detail: "Squeeze at the top for 2 seconds. Rest 60 seconds between sets." },
+          { name: "Plank", detail: "Hold a straight line from head to heels for 30 seconds. Rest 30 to 60 seconds between holds." }
         ]
       },
       agility: {
         title: "Agility",
         focus: "Quick feet and changes of direction",
         exercises: [
-          { name: "Side-shuffle cones", detail: "5 cones, 2m apart. Shuffle through facing forward. 4 rounds." },
-          { name: "Zig-zag runs", detail: "Run a zig-zag through 6 cones as fast as you can. 4 rounds." },
-          { name: "Dribble and turn", detail: "Dribble 10m, turn, dribble back. 6 reps." }
+          { name: "Side-shuffle cones", detail: "4 rounds through 5 cones, 2m apart, shuffling and facing forward. Rest 60 seconds between rounds." },
+          { name: "Zig-zag runs", detail: "4 rounds through 6 cones as fast as you can. Rest 60 seconds between rounds." },
+          { name: "Dribble and turn", detail: "6 reps: dribble 10m, turn, dribble back. Rest 60 seconds between reps." }
         ]
       }
     }
