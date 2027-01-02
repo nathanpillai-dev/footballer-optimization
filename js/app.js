@@ -186,8 +186,9 @@ function renderExercisePlan(plan) {
   showWeek(0);
 }
 
-// Draws one week of the plan, with buttons to jump between weeks
-function showWeek(weekIndex) {
+// Draws one week of the plan, with buttons to jump between weeks.
+// When a week tab is pressed, the page scrolls to the start of that week.
+function showWeek(weekIndex, fromTab) {
   const plan = currentPlan;
   const week = plan.weeks[weekIndex];
 
@@ -213,13 +214,14 @@ function showWeek(weekIndex) {
     btn.type = "button";
     btn.classList.toggle("active", i === weekIndex);
     btn.addEventListener("click", function () {
-      showWeek(i);
+      showWeek(i, true);
     });
     weekTabs.appendChild(btn);
   });
   exercisePanel.appendChild(weekTabs);
 
-  exercisePanel.appendChild(el("h3", "section-heading", "Week " + week.week + ": " + week.name));
+  const weekHeading = el("h3", "section-heading", "Week " + week.week + ": " + week.name);
+  exercisePanel.appendChild(weekHeading);
   exercisePanel.appendChild(el("p", "plan-intro", week.note));
 
   let intro = "This week has " + daysText(plan.daysPerWeek) + ". Rest on the other days.";
@@ -254,8 +256,8 @@ function showWeek(weekIndex) {
       item.appendChild(name);
       item.appendChild(document.createTextNode(" - " + ex.detail));
       if (has(COACHING, ex.name)) {
-  item.appendChild(el("span", "cue", " Coaching cue: " + COACHING[ex.name]));
-}
+        item.appendChild(el("span", "cue", " Coaching cue: " + COACHING[ex.name]));
+      }
       list.appendChild(item);
     });
     block.appendChild(list);
@@ -264,7 +266,11 @@ function showWeek(weekIndex) {
   });
 
   addSource(exercisePanel, plan.source);
-  scrollToSummary();
+
+  // Only when a week tab was pressed. Opening the plan is handled by showResults.
+  if (fromTab) {
+    weekTabs.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
 /* ---------- RENDER: DIET TAB ---------- */
